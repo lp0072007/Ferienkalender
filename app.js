@@ -41,15 +41,36 @@ function zeigeMeldung(text) {
 
 // "2027-02-01" -> "01.02.2027"
 function formatiereDatum(datum) {
-    // TODO
-    return datum;
+    // Text zerlegen statt new Date(), damit keine Zeitzone das Datum verschiebt
+    const [jahr, monat, tag] = datum.split("-");
+    return tag + "." + monat + "." + jahr;
 }
 
 // gleiche Daten -> "01.02.2027"
 // verschiedene Daten -> "01.02.2027 – 06.02.2027"
 function formatiereZeitraum(von, bis) {
-    // TODO
-    return von + " – " + bis;
+    if (von === bis) {
+        return formatiereDatum(von);
+    }
+    return formatiereDatum(von) + " – " + formatiereDatum(bis);
+}
+
+// Fuenf Datumswerte von Hand pruefen: in der Konsole (F12)
+// pruefeFormatiereDatum() eingeben.
+function pruefeFormatiereDatum() {
+    const tests = [
+        ["2027-02-01", "01.02.2027"],
+        ["2026-10-26", "26.10.2026"],
+        ["2026-12-31", "31.12.2026"],
+        ["2027-01-01", "01.01.2027"],
+        ["2027-07-03", "03.07.2027"]
+    ];
+
+    for (const [eingabe, erwartet] of tests) {
+        const ergebnis = formatiereDatum(eingabe);
+        const ok = ergebnis === erwartet ? "OK" : "FEHLER";
+        console.log(ok + ": " + eingabe + " -> " + ergebnis + " (erwartet " + erwartet + ")");
+    }
 }
 
 
