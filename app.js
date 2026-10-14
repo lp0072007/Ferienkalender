@@ -102,12 +102,24 @@ function filtereNachBundesland(eintraege, bundesland) {
     );
 }
 
+// Nur Eintraege zurueckgeben, deren Name den Suchtext enthaelt
+// (Gross-/Kleinschreibung egal).
+function filtereNachSuche(eintraege, suchtext) {
+    const begriff = suchtext.trim().toLowerCase();
+    return eintraege.filter(e => e.name.toLowerCase().includes(begriff));
+}
+
 
 // ===================== Gemeinsam =====================
 
 function zeigeListe(eintraege) {
     const liste = document.getElementById("liste");
     liste.innerHTML = "";
+
+    if (eintraege.length === 0) {
+        liste.innerHTML = '<li class="keine-treffer">Keine passenden Einträge gefunden.</li>';
+        return;
+    }
 
     for (const eintrag of eintraege) {
         const li = document.createElement("li");
@@ -118,12 +130,17 @@ function zeigeListe(eintraege) {
 
 function aktualisiereListe() {
     const bundesland = document.getElementById("bundesland").value;
-    zeigeListe(filtereNachBundesland(alleEintraege, bundesland));
+    const suchtext = document.getElementById("suche").value;
+
+    let gefiltert = filtereNachBundesland(alleEintraege, bundesland);
+    gefiltert = filtereNachSuche(gefiltert, suchtext);
+    zeigeListe(gefiltert);
 }
 
 document.addEventListener("DOMContentLoaded", async () => {
     alleEintraege = await ladeDaten();
     erzeugeBundeslandAuswahl(alleEintraege);
     document.getElementById("bundesland").addEventListener("change", aktualisiereListe);
+    document.getElementById("suche").addEventListener("input", aktualisiereListe);
     aktualisiereListe();
 });
