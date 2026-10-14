@@ -2,157 +2,31 @@
 <html lang="de">
 <head>
     <meta charset="UTF-8">
-    <title>Ferien- und Feiertagskalender</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 30px;
-            max-width: 650px;
-        }
-        .filter-container {
-            display: flex;
-            gap: 15px;
-            margin-bottom: 20px;
-        }
-        .filter-group {
-            display: flex;
-            flex-direction: column;
-            flex: 1;
-        }
-        label {
-            font-weight: bold;
-            margin-bottom: 5px;
-        }
-        select, input {
-            padding: 8px;
-            font-size: 15px;
-            border: 1px solid #ccc;
-            border-radius: 4px;
-        }
-        ul {
-            list-style-type: none;
-            padding: 0;
-        }
-        li {
-            padding: 10px 12px;
-            margin-bottom: 8px;
-            background: #f8f9fa;
-            border-left: 4px solid #007bff;
-            border-radius: 4px;
-        }
-        .no-results {
-            color: #721c24;
-            background-color: #f8d7da;
-            padding: 10px;
-            border-radius: 4px;
-        }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ferienkalender</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <header>
+        <h1>Ferienkalender</h1>
+    </header>
 
-<h1>Ferien- & Feiertagskalender</h1>
+    <main id="kalender">
+        <!-- Bedienung: Auswahlfeld fuer das Bundesland -->
+        <label for="bundesland">Bundesland:</label>
+        <select id="bundesland"></select>
 
-<div class="filter-container">
-    <!-- Suchfeld -->
-    <div class="filter-group">
-        <label for="suchInput">Feiertag / Ferien suchen:</label>
-        <input type="text" id="suchInput" placeholder="z. B. Ostern, Nationalfeiertag..." oninput="renderKalender()">
-    </div>
+        <!-- Bedienung: Suchfeld nach Namen -->
+        <label for="suche">Suchen:</label>
+        <input type="text" id="suche" placeholder="z. B. Ostern, Nationalfeiertag...">
 
-    <!-- Bundesland-Dropdown -->
-    <div class="filter-group">
-        <label for="bundeslandFilter">Bundesland wählen:</label>
-        <select id="bundeslandFilter" onchange="renderKalender()">
-            <option value="alle">Alle Bundesländer</option>
-        </select>
-    </div>
-</div>
+        <!-- Grundgeruest: Fehlermeldung, wenn ferien.json fehlt -->
+        <p id="meldung"></p>
 
-<!-- Ergebnisliste -->
-<ul id="ferienListe"></ul>
+        <!-- Anzeige: Liste der Eintraege -->
+        <ul id="liste"></ul>
+    </main>
 
-<script>
-    // Exakt die Daten aus deinem Bild (ergänzt um die länderspezifischen Semesterferien)
-    const ferienDaten = [
-        { name: "Nationalfeiertag", zeitraum: "2026-10-26 – 2026-10-26", bundesland: "alle" },
-        { name: "Allerheiligen", zeitraum: "2026-11-01 – 2026-11-01", bundesland: "alle" },
-        { name: "Herbstferien", zeitraum: "2026-10-27 – 2026-10-31", bundesland: "alle" },
-        { name: "Maria Empfaengnis", zeitraum: "2026-12-08 – 2026-12-08", bundesland: "alle" },
-        { name: "Weihnachtsferien", zeitraum: "2026-12-24 – 2027-01-06", bundesland: "alle" },
-        { name: "Christtag", zeitraum: "2026-12-25 – 2026-12-25", bundesland: "alle" },
-        { name: "Stefanitag", zeitraum: "2026-12-26 – 2026-12-26", bundesland: "alle" },
-        { name: "Neujahr", zeitraum: "2027-01-01 – 2027-01-01", bundesland: "alle" },
-        { name: "Heilige Drei Koenige", zeitraum: "2027-01-06 – 2027-01-06", bundesland: "alle" },
-
-        // Semesterferien je nach Bundesland
-        { name: "Semesterferien", zeitraum: "2027-02-01 – 2027-02-06", bundesland: "Wien" },
-        { name: "Semesterferien", zeitraum: "2027-02-01 – 2027-02-06", bundesland: "Niederösterreich" },
-        { name: "Semesterferien", zeitraum: "2027-02-08 – 2027-02-13", bundesland: "Burgenland" },
-        { name: "Semesterferien", zeitraum: "2027-02-08 – 2027-02-13", bundesland: "Kärnten" },
-        { name: "Semesterferien", zeitraum: "2027-02-08 – 2027-02-13", bundesland: "Salzburg" },
-        { name: "Semesterferien", zeitraum: "2027-02-08 – 2027-02-13", bundesland: "Tirol" },
-        { name: "Semesterferien", zeitraum: "2027-02-08 – 2027-02-13", bundesland: "Vorarlberg" },
-        { name: "Semesterferien", zeitraum: "2027-02-15 – 2027-02-20", bundesland: "Oberösterreich" },
-        { name: "Semesterferien", zeitraum: "2027-02-15 – 2027-02-20", bundesland: "Steiermark" },
-
-        { name: "Osterferien", zeitraum: "2027-03-22 – 2027-03-29", bundesland: "alle" },
-        { name: "Ostermontag", zeitraum: "2027-03-29 – 2027-03-29", bundesland: "alle" },
-        { name: "Staatsfeiertag", zeitraum: "2027-05-01 – 2027-05-01", bundesland: "alle" },
-        { name: "Christi Himmelfahrt", zeitraum: "2027-05-06 – 2027-05-06", bundesland: "alle" },
-        { name: "Pfingstferien", zeitraum: "2027-05-15 – 2027-05-18", bundesland: "alle" },
-        { name: "Pfingstmontag", zeitraum: "2027-05-17 – 2027-05-17", bundesland: "alle" },
-        { name: "Fronleichnam", zeitraum: "2027-05-27 – 2027-05-27", bundesland: "alle" },
-        { name: "Sommerferien", zeitraum: "2027-07-03 – 2027-09-05", bundesland: "alle" }
-    ];
-
-    // 1. Liste der Bundesländer automatisch aus den Daten auslesen
-    function ladeBundeslaender() {
-        const selectFeld = document.getElementById("bundeslandFilter");
-        const bundeslaender = [...new Set(ferienDaten.map(e => e.bundesland))].filter(bl => bl !== "alle");
-
-        bundeslaender.forEach(bl => {
-            const option = document.createElement("option");
-            option.value = bl;
-            option.textContent = bl;
-            selectFeld.appendChild(option);
-        });
-    }
-
-    // 2. Kombinierter Filter für Suchtext und Bundesland
-    function renderKalender() {
-        const suchBegriff = document.getElementById("suchInput").value.toLowerCase();
-        const gewaehltesBundesland = document.getElementById("bundeslandFilter").value;
-        const listenContainer = document.getElementById("ferienListe");
-
-        listenContainer.innerHTML = "";
-
-        const gefiltert = ferienDaten.filter(eintrag => {
-            const passtBundesland = gewaehltesBundesland === "alle" ||
-                eintrag.bundesland === gewaehltesBundesland ||
-                eintrag.bundesland === "alle";
-
-            const passtSuche = eintrag.name.toLowerCase().includes(suchBegriff);
-
-            return passtBundesland && passtSuche;
-        });
-
-        if (gefiltert.length === 0) {
-            listenContainer.innerHTML = `<li class="no-results">Keine passenden Einträge gefunden.</li>`;
-            return;
-        }
-
-        gefiltert.forEach(e => {
-            const li = document.createElement("li");
-            li.innerHTML = `<strong>${e.name}</strong>: ${e.zeitraum}`;
-            listenContainer.appendChild(li);
-        });
-    }
-
-    window.onload = function() {
-        ladeBundeslaender();
-        renderKalender();
-    };
-</script>
-
+    <script src="app.js"></script>
 </body>
 </html>

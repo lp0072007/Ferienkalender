@@ -21,9 +21,16 @@ main {
     padding: 1rem;
 }
 
-select {
-    margin-left: 0.5rem;
+select,
+input {
+    margin: 0 1rem 0 0.5rem;
     padding: 0.25rem;
+}
+
+#liste li.keine-treffer {
+    color: #721c24;
+    background-color: #f8d7da;
+    border-left-color: #c0392b;
 }
 
 #meldung {
