@@ -12,6 +12,15 @@
     </header>
 
     <main id="kalender">
+        <!-- Bedienung: Auswahlfeld fuer das Bundesland -->
+        <label for="bundesland">Bundesland:</label>
+        <select id="bundesland"></select>
+
+        <!-- Grundgeruest: Fehlermeldung, wenn ferien.json fehlt -->
+        <p id="meldung"></p>
+
+        <!-- Anzeige: Liste der Eintraege -->
+        <ul id="liste"></ul>
     </main>
 
     <script src="app.js"></script>

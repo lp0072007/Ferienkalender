@@ -20,3 +20,25 @@ header {
 main {
     padding: 1rem;
 }
+
+select {
+    margin-left: 0.5rem;
+    padding: 0.25rem;
+}
+
+#meldung {
+    margin: 1rem 0;
+    color: #c0392b;
+}
+
+#liste {
+    list-style: none;
+    margin-top: 1rem;
+}
+
+#liste li {
+    padding: 0.5rem;
+    margin-bottom: 0.5rem;
+    background-color: #fff;
+    border-left: 4px solid #2c3e50;
+}
