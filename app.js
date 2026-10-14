@@ -55,17 +55,51 @@ function formatiereZeitraum(von, bis) {
 
 // ===================== Arbeitspaket Bedienung =====================
 
+// Kuerzel aus ferien.json -> ausgeschriebener Name
+const BUNDESLAND_NAMEN = {
+    BGLD: "Burgenland",
+    K: "Kärnten",
+    NOE: "Niederösterreich",
+    OOE: "Oberösterreich",
+    S: "Salzburg",
+    STMK: "Steiermark",
+    T: "Tirol",
+    V: "Vorarlberg",
+    W: "Wien"
+};
+
 // Liste der Bundeslaender aus den Daten erzeugen (nicht abtippen)
 // und als <option> in das Auswahlfeld #bundesland einfuegen.
 function erzeugeBundeslandAuswahl(eintraege) {
-    // TODO
+    const selectFeld = document.getElementById("bundesland");
+
+    const optionAlle = document.createElement("option");
+    optionAlle.value = "alle";
+    optionAlle.textContent = "Alle";
+    selectFeld.appendChild(optionAlle);
+
+    // Set entfernt doppelte Bundeslaender
+    const bundeslaender = [...new Set(eintraege.flatMap(e => e.bundeslaender))]
+        .filter(bl => bl !== "alle")
+        .sort((a, b) => (BUNDESLAND_NAMEN[a] || a).localeCompare(BUNDESLAND_NAMEN[b] || b));
+
+    bundeslaender.forEach(bl => {
+        const option = document.createElement("option");
+        option.value = bl;
+        option.textContent = BUNDESLAND_NAMEN[bl] || bl;
+        selectFeld.appendChild(option);
+    });
 }
 
 // Nur Eintraege des gewaehlten Bundeslands zurueckgeben.
 // Eintraege mit "alle" immer mit anzeigen.
 function filtereNachBundesland(eintraege, bundesland) {
-    // TODO
-    return eintraege;
+    if (bundesland === "alle") {
+        return eintraege;
+    }
+    return eintraege.filter(e =>
+        e.bundeslaender.includes(bundesland) || e.bundeslaender.includes("alle")
+    );
 }
 
 
