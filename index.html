@@ -2,81 +2,27 @@
 <html lang="de">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ferienkalender</title>
-    <style>
-        body { font-family: Arial, sans-serif; margin: 30px; }
-        select { padding: 5px; font-size: 16px; margin-bottom: 20px; }
-        ul { list-style-type: none; padding: 0; }
-        li { padding: 8px; margin-bottom: 5px; background: #f0f0f0; border-radius: 4px; }
-    </style>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <header>
+        <h1>Ferienkalender</h1>
+    </header>
 
-<h1>Ferienkalender</h1>
+    <main id="kalender">
+        <!-- Bedienung: Auswahlfeld fuer das Bundesland -->
+        <label for="bundesland">Bundesland:</label>
+        <select id="bundesland"></select>
 
-<!-- 1. Auswahlfeld in die Seite einbauen -->
-<label for="bundeslandFilter">Bundesland wählen:</label><br>
-<select id="bundeslandFilter" onchange="renderKalender()">
-    <option value="alle">Alle</option>
-</select>
+        <!-- Grundgeruest: Fehlermeldung, wenn ferien.json fehlt -->
+        <p id="meldung"></p>
 
-<!-- Liste der Einträge -->
-<ul id="ferienListe"></ul>
+        <!-- Anzeige: Liste der Eintraege -->
+        <ul id="liste"></ul>
+    </main>
 
-<script>
-    // Alle Daten – dadurch werden automatisch alle Bundesländer ins Dropdown geladen
-    const ferienDaten = [
-        { name: "Weihnachtsferien", zeitraum: "24.12.2026 - 06.01.2027", bundesland: "alle" },
-        { name: "Semesterferien", zeitraum: "01.02.2027 - 06.02.2027", bundesland: "Wien" },
-        { name: "Semesterferien", zeitraum: "08.02.2027 - 13.02.2027", bundesland: "Niederösterreich" },
-        { name: "Semesterferien", zeitraum: "08.02.2027 - 13.02.2027", bundesland: "Burgenland" },
-        { name: "Semesterferien", zeitraum: "15.02.2027 - 20.02.2027", bg: "St", bundesland: "Steiermark" },
-        { name: "Semesterferien", zeitraum: "15.02.2027 - 20.02.2027", bundesland: "Kärnten" },
-        { name: "Semesterferien", zeitraum: "15.02.2027 - 20.02.2027", bundesland: "Oberösterreich" },
-        { name: "Semesterferien", zeitraum: "15.02.2027 - 20.02.2027", bundesland: "Salzburg" },
-        { name: "Semesterferien", zeitraum: "15.02.2027 - 20.02.2027", bundesland: "Tirol" },
-        { name: "Semesterferien", zeitraum: "15.02.2027 - 20.02.2027", bundesland: "Vorarlberg" },
-        { name: "Osterferien", zeitraum: "27.03.2027 - 06.04.2027", bundesland: "alle" }
-    ];
-
-    // 2. Liste der Bundesländer automatisch aus den Daten erzeugen (statt abtippen)
-    function ladeBundeslaender() {
-        const selectFeld = document.getElementById("bundeslandFilter");
-        const bundeslaender = [...new Set(ferienDaten.map(e => e.bundesland))].filter(bl => bl !== "alle");
-
-        bundeslaender.forEach(bl => {
-            const option = document.createElement("option");
-            option.value = bl;
-            option.textContent = bl;
-            selectFeld.appendChild(option);
-        });
-    }
-
-    // 3. & 4. Beim Wechsel die Liste neu aufbauen und "alle" immer mit anzeigen
-    function renderKalender() {
-        const auswahl = document.getElementById("bundeslandFilter").value;
-        const listenContainer = document.getElementById("ferienListe");
-
-        // Liste komplett leeren (Neuaufbau)
-        listenContainer.innerHTML = "";
-
-        // Filtern: Entweder das gewählte Bundesland oder "alle"
-        const gefiltert = ferienDaten.filter(e => e.bundesland === auswahl || e.bundesland === "alle");
-
-        // Einträge ins HTML schreiben
-        gefiltert.forEach(e => {
-            const li = document.createElement("li");
-            li.innerHTML = `<strong>${e.name}</strong> (${e.zeitraum}) — <em>${e.bundesland}</em>`;
-            listenContainer.appendChild(li);
-        });
-    }
-
-    // Beim Start einmalig ausführen
-    window.onload = function() {
-        ladeBundeslaender();
-        renderKalender();
-    };
-</script>
-
+    <script src="app.js"></script>
 </body>
 </html>

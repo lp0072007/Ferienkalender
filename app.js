@@ -58,14 +58,35 @@ function formatiereZeitraum(von, bis) {
 // Liste der Bundeslaender aus den Daten erzeugen (nicht abtippen)
 // und als <option> in das Auswahlfeld #bundesland einfuegen.
 function erzeugeBundeslandAuswahl(eintraege) {
-    // TODO
+    const selectFeld = document.getElementById("bundesland");
+
+    const optionAlle = document.createElement("option");
+    optionAlle.value = "alle";
+    optionAlle.textContent = "Alle";
+    selectFeld.appendChild(optionAlle);
+
+    // Set entfernt doppelte Bundeslaender
+    const bundeslaender = [...new Set(eintraege.flatMap(e => e.bundeslaender))]
+        .filter(bl => bl !== "alle")
+        .sort();
+
+    bundeslaender.forEach(bl => {
+        const option = document.createElement("option");
+        option.value = bl;
+        option.textContent = bl;
+        selectFeld.appendChild(option);
+    });
 }
 
 // Nur Eintraege des gewaehlten Bundeslands zurueckgeben.
 // Eintraege mit "alle" immer mit anzeigen.
 function filtereNachBundesland(eintraege, bundesland) {
-    // TODO
-    return eintraege;
+    if (bundesland === "alle") {
+        return eintraege;
+    }
+    return eintraege.filter(e =>
+        e.bundeslaender.includes(bundesland) || e.bundeslaender.includes("alle")
+    );
 }
 
 
