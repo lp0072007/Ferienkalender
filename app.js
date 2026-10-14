@@ -13,8 +13,23 @@ let alleEintraege = [];
 // die Liste der Eintraege zurueckgeben.
 // Wenn die Datei fehlt: zeigeMeldung(...) aufrufen und [] zurueckgeben.
 async function ladeDaten() {
-    // TODO
-    return [];
+    try {
+        const antwort = await fetch("ferien.json");
+
+        // fetch wirft bei 404 keinen Fehler, daher selbst pruefen
+        if (!antwort.ok) {
+            throw new Error("HTTP-Status " + antwort.status);
+        }
+
+        const daten = await antwort.json();
+        console.log("Geladene Daten:", daten);
+
+        return daten.eintraege;
+    } catch (fehler) {
+        console.error("ferien.json konnte nicht geladen werden:", fehler);
+        zeigeMeldung("Die Datei ferien.json fehlt oder konnte nicht geladen werden.");
+        return [];
+    }
 }
 
 function zeigeMeldung(text) {
