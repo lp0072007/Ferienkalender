@@ -55,6 +55,19 @@ function formatiereZeitraum(von, bis) {
 
 // ===================== Arbeitspaket Bedienung =====================
 
+// Kuerzel aus ferien.json -> ausgeschriebener Name
+const BUNDESLAND_NAMEN = {
+    BGLD: "Burgenland",
+    K: "Kärnten",
+    NOE: "Niederösterreich",
+    OOE: "Oberösterreich",
+    S: "Salzburg",
+    STMK: "Steiermark",
+    T: "Tirol",
+    V: "Vorarlberg",
+    W: "Wien"
+};
+
 // Liste der Bundeslaender aus den Daten erzeugen (nicht abtippen)
 // und als <option> in das Auswahlfeld #bundesland einfuegen.
 function erzeugeBundeslandAuswahl(eintraege) {
@@ -68,12 +81,12 @@ function erzeugeBundeslandAuswahl(eintraege) {
     // Set entfernt doppelte Bundeslaender
     const bundeslaender = [...new Set(eintraege.flatMap(e => e.bundeslaender))]
         .filter(bl => bl !== "alle")
-        .sort();
+        .sort((a, b) => (BUNDESLAND_NAMEN[a] || a).localeCompare(BUNDESLAND_NAMEN[b] || b));
 
     bundeslaender.forEach(bl => {
         const option = document.createElement("option");
         option.value = bl;
-        option.textContent = bl;
+        option.textContent = BUNDESLAND_NAMEN[bl] || bl;
         selectFeld.appendChild(option);
     });
 }
