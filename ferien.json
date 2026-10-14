@@ -1,0 +1,26 @@
+{
+  "stand": "2026-09-01",
+  "quelle": "Testdaten fuer den Unterricht - keine amtliche Quelle",
+  "eintraege": [
+    { "id": 1,  "name": "Nationalfeiertag",        "typ": "feiertag",    "von": "2026-10-26", "bis": "2026-10-26", "bundeslaender": ["alle"] },
+    { "id": 2,  "name": "Allerheiligen",           "typ": "feiertag",    "von": "2026-11-01", "bis": "2026-11-01", "bundeslaender": ["alle"] },
+    { "id": 3,  "name": "Herbstferien",            "typ": "schulferien", "von": "2026-10-27", "bis": "2026-10-31", "bundeslaender": ["alle"] },
+    { "id": 4,  "name": "Maria Empfaengnis",       "typ": "feiertag",    "von": "2026-12-08", "bis": "2026-12-08", "bundeslaender": ["alle"] },
+    { "id": 5,  "name": "Weihnachtsferien",        "typ": "schulferien", "von": "2026-12-24", "bis": "2027-01-06", "bundeslaender": ["alle"] },
+    { "id": 6,  "name": "Christtag",               "typ": "feiertag",    "von": "2026-12-25", "bis": "2026-12-25", "bundeslaender": ["alle"] },
+    { "id": 7,  "name": "Stefanitag",              "typ": "feiertag",    "von": "2026-12-26", "bis": "2026-12-26", "bundeslaender": ["alle"] },
+    { "id": 8,  "name": "Neujahr",                 "typ": "feiertag",    "von": "2027-01-01", "bis": "2027-01-01", "bundeslaender": ["alle"] },
+    { "id": 9,  "name": "Heilige Drei Koenige",    "typ": "feiertag",    "von": "2027-01-06", "bis": "2027-01-06", "bundeslaender": ["alle"] },
+    { "id": 10, "name": "Semesterferien",          "typ": "schulferien", "von": "2027-02-01", "bis": "2027-02-06", "bundeslaender": ["NOE", "W"] },
+    { "id": 11, "name": "Semesterferien",          "typ": "schulferien", "von": "2027-02-08", "bis": "2027-02-13", "bundeslaender": ["OOE", "STMK"] },
+    { "id": 12, "name": "Osterferien",             "typ": "schulferien", "von": "2027-03-22", "bis": "2027-03-29", "bundeslaender": ["alle"] },
+    { "id": 13, "name": "Ostermontag",             "typ": "feiertag",    "von": "2027-03-29", "bis": "2027-03-29", "bundeslaender": ["alle"] },
+    { "id": 14, "name": "Staatsfeiertag",          "typ": "feiertag",    "von": "2027-05-01", "bis": "2027-05-01", "bundeslaender": ["alle"] },
+    { "id": 15, "name": "Christi Himmelfahrt",     "typ": "feiertag",    "von": "2027-05-06", "bis": "2027-05-06", "bundeslaender": ["alle"] },
+    { "id": 16, "name": "Pfingstferien",           "typ": "schulferien", "von": "2027-05-15", "bis": "2027-05-18", "bundeslaender": ["alle"] },
+    { "id": 17, "name": "Pfingstmontag",           "typ": "feiertag",    "von": "2027-05-17", "bis": "2027-05-17", "bundeslaender": ["alle"] },
+    { "id": 18, "name": "Fronleichnam",            "typ": "feiertag",    "von": "2027-05-27", "bis": "2027-05-27", "bundeslaender": ["alle"] },
+    { "id": 19, "name": "Sommerferien",            "typ": "schulferien", "von": "2027-07-03", "bis": "2027-09-05", "bundeslaender": ["NOE", "W", "BGLD"] },
+    { "id": 20, "name": "Sommerferien",            "typ": "schulferien", "von": "2027-07-10", "bis": "2027-09-12", "bundeslaender": ["OOE", "STMK", "K", "S", "T", "V"] }
+  ]
+}
