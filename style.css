@@ -1,3 +1,15 @@
+/* Design: alle Farben als Variablen (Standard-Palette) */
+:root {
+    --hintergrund: #f5f5f5;
+    --text: #222;
+    --hauptfarbe: #2c3e50;
+    --kopf-text: #fff;
+    --eintrag-hintergrund: #fff;
+    --fehler: #c0392b;
+    --fehler-text: #721c24;
+    --fehler-hintergrund: #f8d7da;
+}
+
 * {
     box-sizing: border-box;
     margin: 0;
@@ -6,15 +18,18 @@
 
 body {
     font-family: Arial, Helvetica, sans-serif;
-    background-color: #f5f5f5;
-    color: #222;
+    background-color: var(--hintergrund);
+    color: var(--text);
 }
 
 header {
     padding: 1rem;
-    background-color: #2c3e50;
-    color: #fff;
+    background-color: var(--hauptfarbe);
+    color: var(--kopf-text);
     text-align: center;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
 }
 
 main {
@@ -28,14 +43,14 @@ input {
 }
 
 #liste li.keine-treffer {
-    color: #721c24;
-    background-color: #f8d7da;
-    border-left-color: #c0392b;
+    color: var(--fehler-text);
+    background-color: var(--fehler-hintergrund);
+    border-left-color: var(--fehler);
 }
 
 #meldung {
     margin: 1rem 0;
-    color: #c0392b;
+    color: var(--fehler);
 }
 
 #liste {
@@ -46,6 +61,40 @@ input {
 #liste li {
     padding: 0.5rem;
     margin-bottom: 0.5rem;
-    background-color: #fff;
-    border-left: 4px solid #2c3e50;
+    background-color: var(--eintrag-hintergrund);
+    border-left: 4px solid var(--hauptfarbe);
+}
+
+/* Design: Auswahlfeld links im Header */
+#palette {
+    margin: 0;
+}
+
+header h1 {
+    flex: 1;
+}
+
+/* Design: drei Farbpaletten */
+body[data-palette="blau"] {
+    --hintergrund: #f5f5f5;
+    --text: #222;
+    --hauptfarbe: #2c3e50;
+    --kopf-text: #fff;
+    --eintrag-hintergrund: #fff;
+}
+
+body[data-palette="gruen"] {
+    --hintergrund: #eef6ee;
+    --text: #1b3a1b;
+    --hauptfarbe: #2e7d32;
+    --kopf-text: #fff;
+    --eintrag-hintergrund: #fff;
+}
+
+body[data-palette="dunkel"] {
+    --hintergrund: #1e1e1e;
+    --text: #e0e0e0;
+    --hauptfarbe: #bb86fc;
+    --kopf-text: #121212;
+    --eintrag-hintergrund: #2c2c2c;
 }

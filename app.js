@@ -131,6 +131,14 @@ function filtereNachSuche(eintraege, suchtext) {
 }
 
 
+// ===================== Arbeitspaket Design =====================
+
+// Gewaehlte Farbpalette auf die Seite anwenden (siehe style.css)
+function wechslePalette() {
+    document.body.dataset.palette = document.getElementById("palette").value;
+}
+
+
 // ===================== Gemeinsam =====================
 
 function zeigeListe(eintraege) {
@@ -163,5 +171,6 @@ document.addEventListener("DOMContentLoaded", async () => {
     erzeugeBundeslandAuswahl(alleEintraege);
     document.getElementById("bundesland").addEventListener("change", aktualisiereListe);
     document.getElementById("suche").addEventListener("input", aktualisiereListe);
+    document.getElementById("palette").addEventListener("change", wechslePalette);
     aktualisiereListe();
 });
