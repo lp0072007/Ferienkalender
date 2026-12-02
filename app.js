@@ -74,6 +74,27 @@ function pruefeFormatiereDatum() {
 }
 
 
+// ===================== Arbeitspaket Beschriftung =====================
+
+// Namen finden, die in den Daten mehr als einmal vorkommen
+function findeDoppelteNamen(eintraege) {
+    const anzahl = {};
+    for (const e of eintraege) {
+        anzahl[e.name] = (anzahl[e.name] || 0) + 1;
+    }
+    return Object.keys(anzahl).filter(name => anzahl[name] > 1);
+}
+
+// Doppelte Eintraege bekommen die Bundesland-Kuerzel dazu,
+// z.B. "Semesterferien (NOE, W)"
+function beschrifteName(eintrag, doppelteNamen) {
+    if (doppelteNamen.includes(eintrag.name)) {
+        return eintrag.name + " (" + eintrag.bundeslaender.join(", ") + ")";
+    }
+    return eintrag.name;
+}
+
+
 // ===================== Arbeitspaket Bedienung =====================
 
 // Kuerzel aus ferien.json -> ausgeschriebener Name
@@ -142,9 +163,11 @@ function zeigeListe(eintraege) {
         return;
     }
 
+    const doppelteNamen = findeDoppelteNamen(alleEintraege);
+
     for (const eintrag of eintraege) {
         const li = document.createElement("li");
-        li.textContent = eintrag.name + ": " + formatiereZeitraum(eintrag.von, eintrag.bis);
+        li.textContent = beschrifteName(eintrag, doppelteNamen) + ": " + formatiereZeitraum(eintrag.von, eintrag.bis);
         liste.appendChild(li);
     }
 }
