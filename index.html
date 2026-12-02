@@ -12,13 +12,16 @@
     </header>
 
     <main id="kalender">
-        <!-- Bedienung: Auswahlfeld fuer das Bundesland -->
-        <label for="bundesland">Bundesland:</label>
-        <select id="bundesland"></select>
+        <!-- Ansicht: Bundesland und Suche in einem gemeinsamen Container -->
+        <div class="filter">
+            <!-- Bedienung: Auswahlfeld fuer das Bundesland -->
+            <label for="bundesland">Bundesland:</label>
+            <select id="bundesland"></select>
 
-        <!-- Bedienung: Suchfeld nach Namen -->
-        <label for="suche">Suchen:</label>
-        <input type="text" id="suche" placeholder="z. B. Ostern, Nationalfeiertag...">
+            <!-- Bedienung: Suchfeld nach Namen -->
+            <label for="suche">Suchen:</label>
+            <input type="text" id="suche" placeholder="z. B. Ostern, Nationalfeiertag...">
+        </div>
 
         <!-- Grundgeruest: Fehlermeldung, wenn ferien.json fehlt -->
         <p id="meldung"></p>
